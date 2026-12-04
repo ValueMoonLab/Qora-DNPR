@@ -459,6 +459,23 @@ source, verified over fixed-seed random batches. Run: ``python3 -m pytest tests/
 
 ## 免责声明 / Disclaimer
 
+**风险提示 / Risk Warning**
+
+**中文。**
+
+- 证券投资有本金损失风险，极端情况下可能损失全部本金。
+- 估值工具输出（含买点、目标价、折数区间）不是收益承诺，也不是价格预测。
+- **市场有风险，投资需谨慎。** 投资决策须独立判断，并自行承担后果。
+
+**English.**
+
+- Investing in securities carries the risk of losing some or all of your principal.
+- Valuation tool outputs (including buy prices, target prices, and discount ranges) are
+  not promises of returns or price predictions.
+- **Markets involve risk; invest with caution. You may lose some or all of your principal.**
+  Investment decisions must be made independently, and users bear the consequences of
+  their own decisions.
+
 **中文。**
 
 1. 本库仅供研究与教育用途，不构成投资、法律、税务建议；不推荐任何证券。
@@ -471,6 +488,14 @@ source, verified over fixed-seed random batches. Run: ``python3 -m pytest tests/
    历史规律不保证未来；投资决策及其后果由使用者自行承担。
 5. 示例全部为合成数据；可选 ``akshare`` 适配层的数据来自第三方，其准确性、可用性与
    许可条款由第三方负责，使用者须自行遵守数据源条款。
+6. 本库不是投资顾问服务，不是数据供应商，不代客理财，不提供任何持牌金融服务；
+   不对公众提供证券投资建议。使用者若将本库输出用于对外咨询、资产管理等受监管活动，
+   须自行取得相应资质，并独立承担合规责任。
+7. 本库按开源软件发布，未针对任何司法辖区的证券法规或数据法规作合规审查；使用者须
+   自行确认所在辖区（含数据抓取、跨境传输、投资咨询牌照等）法律法规允许其使用方式；
+   作者不对任何辖区作合规性陈述。
+8. 核心库纯本地计算，不联网、不收集也不上传任何用户数据；可选 ``akshare`` 适配层会
+   访问第三方数据接口，其隐私政策与使用条款由第三方负责，使用者应自行评估。
 
 技术口径提示：
 
@@ -496,6 +521,20 @@ source, verified over fixed-seed random batches. Run: ``python3 -m pytest tests/
 5. All examples are synthetic; data from the optional ``akshare`` adapter comes from third
    parties, whose accuracy, availability, and licensing terms are their responsibility —
    users must comply with the data source's terms.
+6. This library is not an investment advisory service, is not a data vendor, performs no
+   discretionary management of client assets, and provides no licensed financial services;
+   it does not offer securities investment advice to the public. Users who apply its outputs
+   to regulated activities such as external advisory or asset management must obtain the
+   required qualifications themselves and bear sole compliance responsibility.
+7. This library is published as open-source software and has not been reviewed for compliance
+   with the securities or data regulations of any jurisdiction; users must confirm for
+   themselves that their use is permitted by the laws and regulations of their own
+   jurisdiction (including data scraping, cross-border transfer, and investment-advisory
+   licensing). The author makes no representation of compliance for any jurisdiction.
+8. The core library computes entirely locally: it does not access the network and does not
+   collect or upload any user data. The optional ``akshare`` adapter accesses third-party
+   data interfaces; the privacy policies and terms of those third parties are the third
+   parties' responsibility, and users must evaluate them themselves.
 
 Technical notices:
 
