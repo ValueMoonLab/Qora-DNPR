@@ -1,0 +1,118 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "note": "全部为合成数据，仅演示口径，非真实标的"
+  },
+  "stocks": [
+    {
+      "code": "SYN001",
+      "name": "合成消费A",
+      "market": "A",
+      "pe": 14.0,
+      "pb": 2.8,
+      "roe": 20.0,
+      "roe_years": 10,
+      "cyclical": false,
+      "price": 28.0
+    },
+    {
+      "code": "SYN002",
+      "name": "合成航运A",
+      "market": "A",
+      "pe": 10.0,
+      "pb": 1.6,
+      "roe": 20.0,
+      "roe_years": 8,
+      "cyclical": true,
+      "price": 8.0
+    },
+    {
+      "code": "SYN003",
+      "name": "合成医药H",
+      "market": "HK",
+      "pe": 16.0,
+      "pb": 3.2,
+      "roe": 20.0,
+      "roe_years": 9,
+      "cyclical": false,
+      "price": 32.0
+    },
+    {
+      "code": "SYN004",
+      "name": "合成资源A",
+      "market": "A",
+      "pe": null,
+      "pb": 2.0,
+      "roe": 20.0,
+      "roe_years": 7,
+      "cyclical": true,
+      "price": 20.0
+    },
+    {
+      "code": "SYN005",
+      "name": "合成科技A",
+      "market": "A",
+      "pe": 44.0,
+      "pb": 10.0,
+      "roe": 55.0,
+      "roe_years": 6,
+      "cyclical": false,
+      "price": 88.0
+    },
+    {
+      "code": "SYN006",
+      "name": "合成材料A",
+      "market": "A",
+      "pe": 1.5,
+      "pb": 0.045,
+      "roe": 3.0,
+      "roe_years": 8,
+      "cyclical": false,
+      "price": 1.5
+    },
+    {
+      "code": "SYN007",
+      "name": "合成公用A",
+      "market": "A",
+      "pe": 12.0,
+      "pb": 2.4,
+      "roe": 20.0,
+      "roe_years": 4,
+      "cyclical": false,
+      "price": 24.0
+    },
+    {
+      "code": "SYN008",
+      "name": "合成银行A",
+      "market": "A",
+      "pe": 8.0,
+      "pb": 1.6,
+      "roe": 20.0,
+      "roe_years": 10,
+      "cyclical": false,
+      "price": 8.0
+    },
+    {
+      "code": "SYN009",
+      "name": "合成制造A",
+      "market": "A",
+      "pe": 24.0,
+      "pb": 7.2,
+      "roe": 30.0,
+      "roe_years": 10,
+      "cyclical": false,
+      "price": 48.0
+    },
+    {
+      "code": "SYN010",
+      "name": "合成空值A",
+      "market": "A",
+      "pe": null,
+      "pb": null,
+      "roe": null,
+      "roe_years": null,
+      "cyclical": false,
+      "price": null
+    }
+  ]
+}

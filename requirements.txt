@@ -1,0 +1,13 @@
+# core: no third-party dependencies (stdlib only)
+# The core package (dnpr.core / dnpr.cli) runs on the Python standard library.
+#
+# optional data adapter: akshare>=1.14
+#   pip install akshare
+#   or install the extra:  pip install dnpr[akshare]
+#   Importing dnpr / dnpr.core never requires akshare; only
+#   `from dnpr.adapters.akshare_adapter import fetch_stock` does.
+#   akshare>=1.14
+#
+# dev/test: pytest>=8
+#   pip install pytest
+#   pytest>=8
