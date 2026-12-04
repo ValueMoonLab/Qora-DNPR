@@ -47,7 +47,11 @@ def render_markdown(payload: Any) -> str:
     if not isinstance(payload, dict) or not isinstance(payload.get("stocks"), list):
         raise ValueError("JSON 顶层必须是包含 stocks 数组的对象")
 
-    meta = payload.get("_meta") or {}
+    # 对非 dict 的 _meta（如 list/str）宽容处理，视为无元信息，
+    # 不因坏元数据阻断整张表的渲染（R5-B3）。
+    meta = payload.get("_meta")
+    if not isinstance(meta, dict):
+        meta = {}
     lines: List[str] = []
     if bool(meta.get("synthetic")):
         lines.append(SYNTHETIC_WARNING)

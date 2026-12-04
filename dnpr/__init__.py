@@ -6,6 +6,7 @@ Attribution: PR methodology by ericwarn丁宁; MIT code, AS IS, not investment a
 
 from .core import (
     FLAG_MISSING_INPUT,
+    FLAG_MARKET_UNKNOWN,
     FLAG_PR_LT_010,
     FLAG_PR_NONPOSITIVE,
     FLAG_ROE_DISTORTION,
@@ -21,6 +22,7 @@ from .core import (
     fair_pb,
     high_line,
     need_fall_pct,
+    normalize_market,
     pr1,
     pr2,
     target_price_pr1,
@@ -43,6 +45,7 @@ __all__ = [
     "buy_price_4zhe",
     "target_price_pr1",
     "high_line",
+    "normalize_market",
     "HIGH_LINE_A",
     "HIGH_LINE_HK",
     "HIGH_LINE_HK_ALT",
@@ -51,4 +54,5 @@ __all__ = [
     "FLAG_ROE_YEARS_LT5",
     "FLAG_PR_NONPOSITIVE",
     "FLAG_PR_LT_010",
+    "FLAG_MARKET_UNKNOWN",
 ]

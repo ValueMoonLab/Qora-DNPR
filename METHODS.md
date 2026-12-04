@@ -51,15 +51,18 @@ and the audit-adjudication framework) are independent work by ValueMoon Lab.
 2. ``PE``、``PB`` 是**无量纲倍数**；价格为本币（A 股人民币、港股港元），但 PR 本身
    无量纲，不因币种而变。
 3. 所有浮点保留全精度；四舍五入只发生在展示层（CLI 用 4 位小数）。
-4. 任何缺失一律 ``None``（展示为「—」），**绝不填零、绝不造数**。
+4. 任何缺失或非有限数值（``NaN``/``±inf``，含 ``"nan"``/``"inf"``/``"1e999"``
+   等字符串输入）一律 ``None``（展示为「—」），**绝不填零、绝不造数**。
 5. 核心 ``dnpr.core`` 只做纯计算，仅依赖标准库；不读文件、不联网、不做 I/O。
 
 **English.** Let ``PE`` be price-to-earnings, ``PB`` price-to-book, and ``ROE``
 return on equity. Conventions: ROE is always a **percent number** (``20`` means
 20%, not ``0.20``); PE and PB are **dimensionless multiples**; all floats keep
 full precision and rounding happens only at display; any missing value is
-``None`` (rendered as "—") and is **never** zero-filled or fabricated; the core
-``dnpr.core`` is pure (stdlib only, no file, no network, no I/O).
+``None`` (rendered as "—"); non-finite values (``NaN``/``±inf``, including
+``"nan"``/``"inf"``/``"1e999"`` strings) are treated the same way, are **never**
+zero-filled or fabricated; the core ``dnpr.core`` is pure (stdlib only, no file,
+no network, no I/O).
 
 ---
 
@@ -186,12 +189,23 @@ Non-positive or ``None`` PR is unbucketed (returns ``None``) and is handled by t
 ``high_line("HK")`` 返回 0.72。判定 ``governing_pr > line`` 为「高于高估线」，
 否则（含等于）为「低于高估线」。
 
+市场标签先经 ``normalize_market`` 归一化（``strip`` 后转大写）：``HK``/``H``/
+``港股``/``HKEX`` → ``HK``；包含 ``A``/``CN``/``SH``/``SZ``/``A股`` 任一子串 →
+``A``；无法识别的标签保持原样、按 A 股线（1.00）判定，并由 ``evaluate`` 挂
+``MARKET_UNKNOWN`` 旗标。``StockInput.from_dict`` 与适配层 ``_fetch_stock``
+共用同一套规则。
+
 **English.** A-share line is ``1.00`` (PR=1, no dividend tax). The HK default is
 ``0.72 = 1 − 28%``, a conservative value for the 28% dividend-tax tier of
 mainland individual investors via Stock Connect. ``0.80 = 1 − 20%`` is the
 alternative 20% tier and is switchable via the constant but unused by default.
 ``high_line("HK")`` returns 0.72; ``governing_pr > line`` is "above the high
-line", otherwise (including equality) "below".
+line", otherwise (including equality) "below". Market labels are normalized
+through ``normalize_market`` (``strip`` then uppercase): ``HK``/``H``/``港股``/
+``HKEX`` → ``HK``; any label containing one of ``A``/``CN``/``SH``/``SZ``/
+``A股`` → ``A``; unrecognised labels are kept as-is, judged against the A-share
+line (1.00), and flagged ``MARKET_UNKNOWN`` by ``evaluate``.
+``StockInput.from_dict`` and the adapter's ``_fetch_stock`` share these rules.
 
 ### B.3 诚实声明：0.72 是保守近似，不是精确税后定价（审计 B3）/ Honest Caveat: 0.72 Is a Conservative Approximation (B3)
 
@@ -309,6 +323,7 @@ formula from that label.
 |---|---|---|
 | ``ROE_DISTORTION`` | ``ROE > 50`` 或 ``ROE < 5``（**严格不等号**） | 提示 ROE 失真；仍照常计算 |
 | ``MISSING_INPUT`` | ``PE``/``PB``/``ROE`` 任一缺失 | 列 ``missing_inputs``；**各公式按自身输入能算就算**（缺 PE 的周期股仍给第二公式治理值） |
+| ``MARKET_UNKNOWN`` | ``market`` 经归一化后既不是 ``A`` 也不是 ``HK`` | 仍按 A 股高估线判定，但提示市场标签不可识别 |
 | ``ROE_YEARS_LT5`` | ``roe_years < 5`` | 均值定档不可靠，提示 |
 | ``PR_NONPOSITIVE`` | ``governing_pr ≤ 0`` | **不给档位**（``zone = None``） |
 | ``PR_LT_010`` | ``0 < governing_pr < 0.10`` | 失真警示，且**拒绝输出买点价/目标价**（B25） |
@@ -318,18 +333,27 @@ formula from that label.
 1. 「缺一 → 不可算」只影响**对应公式**，不影响另一条。例如缺 ``PE`` 但 ``PB``、``ROE``
    齐全的周期股，``PR1 = None``，但 ``PR2`` 仍可算并作为治理 PR。
 2. ``governing_pr < 0.10`` 时，``buy_price_4zhe`` 与 ``target_price_pr1`` 一律返回 ``None``；
-   ``0.10`` 恰为允许边界。原因是失真 PR 会把「4 折买点价」推到现价的数倍，形成反向指引（B25）。
-3. 缺失一律 ``None``/「—」，核心与分析层都不填充。``computable`` 仅表示治理 PR 是否可得。
+   ``target_price_pr1`` 按治理 PR 推算 ``price / governing_pr``——非周期股即
+   PR1=1 目标价，周期股则为 PR2=1 目标价；函数名沿用历史命名，行为不改。
+   0.10 恰为允许边界。原因是失真 PR 会把「4 折买点价」推到现价的数倍，形成反向指引（B25）。
+3. 缺失或非有限数值（``NaN``/``±inf``）一律 ``None``/「—」，核心与分析层都不填充。
+   ``computable`` 仅表示治理 PR 是否可得。
+4. ``market`` 的归一化与未知市场旗标见 B.2：未知市场按 A 股线判定并挂
+   ``MARKET_UNKNOWN``，不导致崩溃或静默误判为 A 股正常值。
 
 **English.** Each evaluation may carry zero or more flags in a fixed order:
 ``ROE_DISTORTION`` (strict ``ROE > 50`` or ``ROE < 5``; still computed),
 ``MISSING_INPUT`` (any of PE/PB/ROE missing; each formula is computed whenever its
 own inputs exist — a cyclical missing PE still gets a PR2 governing value),
+``MARKET_UNKNOWN`` (market label normalizes to neither A nor HK; judged against
+the A-share high line while the flag warns the label is unrecognisable),
 ``ROE_YEARS_LT5`` (``roe_years < 5``; multi-year bucketing unreliable),
 ``PR_NONPOSITIVE`` (``governing_pr ≤ 0``; no bucket), and ``PR_LT_010``
 (``0 < governing_pr < 0.10``; distortion warning and **no buy/target price**,
-B25). Missing means ``None`` / "—" everywhere; ``computable`` only says whether a
-governing PR exists.
+B25). ``target_price_pr1`` computes ``price / governing_pr`` — PR1=1 for
+non-cyclicals and PR2=1 for cyclicals; the name is kept for historical reasons
+and the behaviour is pinned. Missing or non-finite values (``NaN``/``±inf``) mean
+``None`` / "—" everywhere; ``computable`` only says whether a governing PR exists.
 
 ---
 
@@ -361,7 +385,7 @@ anything not reproducible is rejected with evidence. Entities are anonymised
 | B10 | **部分接受**：A/H 两套 H 股 PE 混币，「谁更便宜」可翻转（某保险A/H股：H 便宜 15% vs A 便宜 9.7%）；但池内同源 PE 有效。 | 库不内置跨市场比较；文档要求先对齐币种与报告期；混币值不得用于便宜度判定。 |
 | B11 | 「距4折还需跌」口径争议（治理 PR vs 第一公式）。 | **钉死第一公式** ``need_fall_pct(PR1)``；测试锁定（周期股也走 PR1）。 |
 | B12 | 「自校验区」是自证循环，``复算−输入`` 恒为 0，发现不了错误。 | 测试用**手算期望表 + 恒等式双路**，期望值不调用被测函数生成。 |
-| B13 | ``PR=1`` 理论价 ≠ 港股 0.72 高估线减仓价，差 **38.9% = 1/0.72−1**。 | 两概念分开命名：``target_price_pr1`` 是 PR=1 理论价，高估线另判；文档明示。 |
+| B13 | ``PR=1`` 理论价 ≠ 港股 0.72 高估线减仓价，差 **38.9% = 1/0.72−1**。 | 两概念分开命名：``target_price_pr1`` 按治理 PR 推算 PR=1 目标价（历史命名：非周期=PR1=1，周期股=PR2=1），高估线另判；文档明示。 |
 | B14 | 可买清单同一行自相矛盾（标「目标价不可用」仍显示目标价与年化）。 | PR<0.10 时 ``buy_price_4zhe``/``target_price_pr1`` 直接返回 ``None``，下游无价可显。 |
 | B15 | 周期自动重标有**假阴/假阳**（某地产H股 σ=3.37；某白酒A股 σ=10.28、峰谷比20.24 却不在白名单；某化工A股峰谷比5.62 实为10年单调成长）。 | ``cyclical`` **只接受显式输入**，库不做任何自动判定。 |
 | B16 | 「可比性判定」与说明页口径不符，口径外多出未定义类别；某能源H股 ratio=0.92 被误标边界。 | 库不做历史分位/可比性判定，只输出 PR 与旗标。 |

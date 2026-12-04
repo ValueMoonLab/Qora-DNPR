@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, Mapping, Optional, Tuple
 
-from ..core import StockInput
+from ..core import StockInput, normalize_market
 
 
 __all__ = ["parse_indicator_row", "fetch_stock"]
@@ -169,7 +169,7 @@ def parse_indicator_row(row: Mapping[str, Any]) -> StockInput:
     return StockInput(
         code=_to_text(_pick(row, _CODE_KEYS)),
         name=_to_text(_pick(row, _NAME_KEYS)),
-        market=_to_text(_pick(row, _MARKET_KEYS)),
+        market=normalize_market(_to_text(_pick(row, _MARKET_KEYS))),
         pe=_to_float(_pick(row, _PE_KEYS)),
         pb=_to_float(_pick(row, _PB_KEYS)),
         roe=_to_float(_pick(row, _ROE_KEYS, avoid=roe_year_keys)),
@@ -395,13 +395,11 @@ def _fetch_stock(code: str, market: str, roe_window: int = 5, *, cyclical: bool 
         raise ValueError("roe_window 必须是正整数")
 
     ak = _ak_module()
-    market_key = str(market).strip().upper()
+    normalized_market = normalize_market(market)
     code_text = str(code).strip()
-    if market_key in {"A", "CN", "SH", "SZ", "ASHARE", "A股"}:
-        normalized_market = "A"
+    if normalized_market == "A":
         data = _a_share_row(ak, code_text, window)
-    elif market_key in {"HK", "H", "港股"}:
-        normalized_market = "HK"
+    elif normalized_market == "HK":
         data = _hk_row(ak, code_text, window)
     else:
         raise ValueError(f"不支持的 market={market!r}，仅支持 'A' 或 'HK'")

@@ -89,6 +89,8 @@ print("距4折还需跌％ =", rc.need_fall_pct)        # 按 PR1=0.5 得 20.0
 | 周期治理 / Cyclical | ``cyclical=True`` 时用 PR2 定档；「距4折」钉死 PR1 |
 | ROE 失真 / Distortion | ``ROE>50`` 或 ``ROE<5`` → ``ROE_DISTORTION`` |
 | 缺失 / Missing | 任一 PE/PB/ROE 缺失 → ``MISSING_INPUT``；缺失即 ``None``/「—」 |
+| 非有限 / Non-finite | ``NaN``/``±inf``（含 ``"nan"``/``"inf"``/``"1e999"``）等同缺失 → ``None``/「—」 |
+| 市场归一化 / Market | ``HK``/``H``/``港股``/``HKEX``→``HK``；含 ``A``/``CN``/``SH``/``SZ``/``A股``→``A``；未知→A 线 + ``MARKET_UNKNOWN`` |
 | 年数不足 / Short history | ``roe_years<5`` → ``ROE_YEARS_LT5`` |
 | 拒算买点 / No buy price | ``0 < 治理PR < 0.10`` → ``PR_LT_010``，拒出买点/目标价 |
 
@@ -192,10 +194,10 @@ python3 -m pytest tests/ -q
 ```
 
 测试覆盖：公式与恒等关系、0.40/0.50/0.60/0.80 与 1.00/0.72 双边界、周期治理、
-五类旗标、手算期望表、CLI 子进程，以及可选适配层的纯映射与导入隔离。
+六类旗标、手算期望表、CLI 子进程，以及可选适配层的纯映射与导入隔离。
 
 Tests cover formulas and identities, both sides of the 0.40/0.50/0.60/0.80 and
-1.00/0.72 boundaries, cyclical governance, all five flags, the hand-computed
+1.00/0.72 boundaries, cyclical governance, all six flags, the hand-computed
 expectation table, CLI subprocess behaviour, and the optional adapter's pure
 mapping plus import isolation.
 
