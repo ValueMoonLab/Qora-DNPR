@@ -75,6 +75,129 @@ rc = evaluate(cyc)
 print("周期治理PR =", rc.governing_pr, rc.zone)  # 0.40 -> 4折区
 print("距4折还需跌％ =", rc.need_fall_pct)        # 按 PR1=0.5 得 20.0
 ```
+---
+
+## Agent 集成 / Agent Integration
+
+**中文。** Agent 可以不经安装直接以 CLI/JSON 调用本库；从仓库根目录运行时把
+``PYTHONPATH`` 指向仓库即可（下例 ``.`` 可换成仓库绝对路径）：
+
+```bash
+PYTHONPATH=. python3 -m dnpr examples/synthetic_pool.json --json
+```
+
+池模式 JSON 契约：``meta`` 透传原 ``_meta``，``results`` 每项为 ``PRResult``
+全字段加 ``code``/``name``/``market``/``cyclical``/``price`` 输入回显与
+``buy_price_4zhe``/``target_price_pr1`` 买点/目标价，``None`` 保持 ``null``；
+synthetic 警告走 stderr，stdout 为纯 JSON：
+
+```json
+{
+  "meta": {"synthetic": true, "note": "全部为合成数据，仅演示口径，非真实标的"},
+  "results": [
+    {
+      "pr1": 0.7,
+      "pr2": 0.7,
+      "governing_pr": 0.7,
+      "basis": "第一公式",
+      "zone": "合理区",
+      "high_line": 1.0,
+      "verdict": "低于高估线",
+      "need_fall_pct": 42.85714285714285,
+      "fair_pb": 4.0,
+      "diff_pct": 0.0,
+      "flags": [],
+      "missing_inputs": [],
+      "computable": true,
+      "code": "SYN001",
+      "name": "合成消费A",
+      "market": "A",
+      "cyclical": false,
+      "price": 28.0,
+      "buy_price_4zhe": 16.0,
+      "target_price_pr1": 40.0
+    }
+  ]
+}
+```
+
+单只即时评估子命令 ``eval``（缺省参数为 ``null``，走缺失口径；不读池文件）：
+
+```bash
+python3 -m dnpr eval --pe 12 --pb 1.5 --roe 15 --market A --json
+python3 -m dnpr eval --pe 12 --pb 1.5 --roe 15 --market A
+```
+
+池模式 ``--sort pr`` 按 ``governing_pr`` 升序排序，``null`` 排最后；缺省排序保持输入顺序：
+
+```bash
+python3 -m dnpr examples/synthetic_pool.json --sort pr --json
+```
+
+该排序只是**口径计算排序，不是推荐清单**；Agent 呈现结果时必须连同 ``flags`` 与
+``missing_inputs`` 一起展示，并附本库「不构成投资建议」的免责声明。
+
+**English.** Agents can call this library directly over CLI/JSON without installing it.
+From the repo root, point ``PYTHONPATH`` at the repo (``.`` below can be an absolute path):
+
+```bash
+PYTHONPATH=. python3 -m dnpr examples/synthetic_pool.json --json
+```
+
+Pool-mode JSON contract: ``meta`` passes through the original ``_meta``; each ``results``
+entry carries every ``PRResult`` field plus the echoed inputs ``code``/``name``/``market``/
+``cyclical``/``price`` and the derived ``buy_price_4zhe``/``target_price_pr1``, with
+``None`` kept as ``null``. A synthetic warning goes to stderr, keeping stdout pure JSON:
+
+```json
+{
+  "meta": {"synthetic": true, "note": "全部为合成数据，仅演示口径，非真实标的"},
+  "results": [
+    {
+      "pr1": 0.7,
+      "pr2": 0.7,
+      "governing_pr": 0.7,
+      "basis": "第一公式",
+      "zone": "合理区",
+      "high_line": 1.0,
+      "verdict": "低于高估线",
+      "need_fall_pct": 42.85714285714285,
+      "fair_pb": 4.0,
+      "diff_pct": 0.0,
+      "flags": [],
+      "missing_inputs": [],
+      "computable": true,
+      "code": "SYN001",
+      "name": "合成消费A",
+      "market": "A",
+      "cyclical": false,
+      "price": 28.0,
+      "buy_price_4zhe": 16.0,
+      "target_price_pr1": 40.0
+    }
+  ]
+}
+```
+
+Single-stock immediate evaluation with ``eval`` (omitted options become ``null`` and follow
+the missing-input path; no pool file is read):
+
+```bash
+python3 -m dnpr eval --pe 12 --pb 1.5 --roe 15 --market A --json
+python3 -m dnpr eval --pe 12 --pb 1.5 --roe 15 --market A
+```
+
+Pool-mode ``--sort pr`` sorts by ``governing_pr`` ascending with ``null`` last; the default
+keeps input order:
+
+```bash
+python3 -m dnpr examples/synthetic_pool.json --sort pr --json
+```
+
+This ordering is a convention-computation ordering only — **not a recommendation list**.
+Present ``flags`` and ``missing_inputs`` alongside any result, and keep the "not investment
+advice" disclaimer attached.
+
 
 ---
 

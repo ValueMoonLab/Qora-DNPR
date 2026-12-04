@@ -18,6 +18,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+dnpr = "dnpr.cli:main"
+
 [project.optional-dependencies]
 akshare = ["akshare>=1.14"]
 dev = ["pytest>=8"]

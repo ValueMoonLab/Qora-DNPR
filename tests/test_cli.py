@@ -33,7 +33,7 @@ def test_cli_renders_synthetic_markdown_table():
     assert "42.8571" in completed.stdout
     assert "ROE_DISTORTION" in completed.stdout
     assert "正常" in completed.stdout
-    assert "| 代码 | 名称 | 市场 | 周期 | PR1 | PR2 | 治理PR | 定档依据 | 折数区间 | 高估线判定 | 距4折还需跌％ | 旗标 |" in completed.stdout
+    assert "| 代码 | 名称 | 市场 | 周期 | PR1 | PR2 | 治理PR | 定档依据 | 折数区间 | 高估线判定 | 4折买点 | 1倍PR目标价 | 距4折还需跌％ | 旗标 |" in completed.stdout
 
 
 def test_cli_missing_file_is_nonzero_and_reports_to_stderr(tmp_path):
