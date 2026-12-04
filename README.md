@@ -97,9 +97,60 @@ Full derivation, audit adjudications, and limitations: see **[METHODS.md](METHOD
 
 ---
 
-## 重要声明 / Important Disclaimers
+## 方法论归属与版权 / Methodology Attribution & Copyright
 
 **中文。**
+
+- 「市赚率（PR）」估值方法及其核心公式（``PR = PE ÷ ROE``、``PR = 100 × PB ÷ ROE²``）、
+  折数买卖阈值、高估线思路，原创归属于公众号作者 **ericwarn丁宁**；本仓库不主张对
+  该方法论本身的任何权利。本库是其思想的**独立开源实现**，未复制其文章原文。
+- 建议读者关注原作者公众号以获取原始方法论；本仓库与原作者**无隶属、授权或背书关系**
+  （no affiliation, endorsement, or sponsorship）。
+- 「丁宁市赚率 / DingNing」名称仅用于致敬与指代方法来源（nominative use）；
+  如原作者提出异议，本仓库将立即更名。
+- **MIT 许可证仅覆盖本仓库的代码与文档**（Copyright (c) 2026 ValueMoon Lab），
+  不覆盖、也不能授予任何第三方对方法论/思想本身的权利；数学公式与思想本身不受版权保护，
+  但署名归属仍明确给出。
+- 本仓库的自研部分（周期治理、失真旗标、显式窗口、拒算买点、审计裁定框架）为
+  ValueMoon Lab 的独立工程扩展。
+
+**English.**
+
+- The "PR" (Price-earnings Ratio) methodology, its core formulas
+  (``PR = PE ÷ ROE`` and ``PR = 100 × PB ÷ ROE²``), the discount buy/sell thresholds,
+  and the high-estimate line concept are original to WeChat-blog author **ericwarn丁宁**.
+  This repository claims no rights over the methodology itself; it is an **independent
+  open-source implementation** of that idea and does not reproduce the original articles.
+- Readers are advised to follow the author's WeChat blog for the original methodology.
+  This repository has **no affiliation, endorsement, or sponsorship** with the original author.
+- The name "丁宁市赚率 / DingNing" is used only as a tribute and to identify the source of
+  the methodology (nominative use); it will be renamed immediately if the original author objects.
+- The **MIT license covers only this repository's code and documentation**
+  (Copyright (c) 2026 ValueMoon Lab) and does not cover — nor can it grant — rights to any
+  third party's methodology or ideas. Mathematical formulas and ideas are not protected by
+  copyright, but attribution is still given explicitly.
+- The self-developed parts of this repository (cyclical governance, distortion flags,
+  explicit windows, buy-price refusal, and the audit-adjudication framework) are independent
+  work by ValueMoon Lab.
+
+---
+
+## 重要声明与免责声明 / Important Notices & Disclaimer
+
+**中文。**
+
+1. 本库仅供研究与教育用途，不构成投资、法律、税务建议；不推荐任何证券。
+2. 本库按「现状」（AS IS）提供，无任何明示或暗示担保（包括适销性、特定用途适用性、
+   准确性与数据完整性）；作者与贡献者对任何直接或间接损失不承担责任
+   （与 MIT LICENSE 免责条款一致呼应）。
+3. 计算结果完全依赖调用方输入数据的质量与口径；数据错误会直接导致结论错误
+   （garbage in, garbage out）。
+4. 估值口径是启发式近似而非精确定价（尤其 ``0.72`` 高估线、多年 ROE 均值），
+   历史规律不保证未来；投资决策及其后果由使用者自行承担。
+5. 示例全部为合成数据；可选 ``akshare`` 适配层的数据来自第三方，其准确性、可用性与
+   许可条款由第三方负责，使用者须自行遵守数据源条款。
+
+技术口径提示：
 
 - **示例为合成数据**：``examples/synthetic_pool.json`` 全部是合成标的，非真实公司。
 - **不构成投资建议**：本库只做口径计算，不预测、不推荐。
@@ -108,6 +159,23 @@ Full derivation, audit adjudications, and limitations: see **[METHODS.md](METHOD
 - **周期标签交人工**：库不自动识别周期（审计 B15）。
 
 **English.**
+
+1. For research and educational use only; this does not constitute investment, legal, or
+   tax advice, and no securities are recommended.
+2. Provided "AS IS" with no warranties, express or implied (including merchantability,
+   fitness for a particular purpose, accuracy, and data completeness); authors and
+   contributors are not liable for any direct or indirect losses (consistent with the
+   MIT LICENSE disclaimer).
+3. Results depend entirely on the quality and conventions of caller-supplied inputs;
+   bad data leads directly to bad conclusions (garbage in, garbage out).
+4. The valuation conventions are heuristic approximations, not precise pricing (especially
+   the ``0.72`` high line and multi-year ROE mean); past patterns do not guarantee the
+   future, and investment decisions and their consequences are the user's own.
+5. All examples are synthetic; data from the optional ``akshare`` adapter comes from third
+   parties, whose accuracy, availability, and licensing terms are their responsibility —
+   users must comply with the data source's terms.
+
+Technical notices:
 
 - **Synthetic data**: everything in ``examples/synthetic_pool.json`` is synthetic, not real companies.
 - **Not investment advice**: the library only computes conventions; it does not forecast or recommend.

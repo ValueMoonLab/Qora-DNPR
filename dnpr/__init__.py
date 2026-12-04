@@ -1,4 +1,8 @@
-"""丁宁市赚率（DNPR）开源计算库。"""
+"""丁宁市赚率（DNPR）开源计算库。
+
+方法归属：市赚率（PR）方法论归公众号作者 ericwarn丁宁；代码 MIT，AS IS，不构成投资建议。
+Attribution: PR methodology by ericwarn丁宁; MIT code, AS IS, not investment advice.
+"""
 
 from .core import (
     FLAG_MISSING_INPUT,

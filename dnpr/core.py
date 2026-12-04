@@ -3,6 +3,9 @@
 本模块只依赖 Python 标准库，不读取数据文件、不访问网络、不执行 I/O。
 所有输入 ROE 均为百分数数值口径（``roe=20.0`` 表示 20%），PE/PB 为
 无量纲倍数；所有浮点结果保留全精度，四舍五入仅属于展示层。
+
+方法归属：市赚率（PR）方法论归公众号作者 ericwarn丁宁；代码 MIT，AS IS，不构成投资建议。
+Attribution: PR methodology by ericwarn丁宁; MIT code, AS IS, not investment advice.
 """
 
 from __future__ import annotations
